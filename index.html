@@ -86,7 +86,23 @@ h1{font-family:Montserrat,Inter,Arial,sans-serif;font-size:28px;font-weight:700;
 .go{flex:none;color:var(--soft)}
 .go svg{width:18px;height:18px;display:block}
 .cv{margin:18px auto 0;text-align:start;border:1px solid var(--line);border-radius:18px;padding:16px;background:light-dark(#F7F9FD,#162033)}
-.cvsum{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--ink)}
+.cv{position:relative}
+.tocon{position:absolute;top:12px;right:12px;min-width:34px;height:34px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--card);color:var(--acc);border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
+.tocon .lbl{display:inline-block;max-width:0;opacity:0;overflow:hidden;font-size:13px;font-weight:600;white-space:nowrap;transition:max-width .45s cubic-bezier(.2,.8,.2,1),opacity .25s ease,padding .45s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.tocon:hover .lbl{max-width:90px;opacity:1;padding:0 4px;transition-delay:0s,.12s,0s}.tocon:hover svg{width:0;opacity:0}.tocon:hover{background:var(--acc);color:var(--card);border-color:var(--acc)}}
+.tocon:focus-visible .lbl{max-width:90px;opacity:1;padding:0 4px;transition-delay:0s,.12s,0s}.tocon:focus-visible svg{width:0;opacity:0}.tocon:focus-visible{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.tocon svg{flex:none;width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
+
+.tocon:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tocon{padding:0 7px;gap:0;cursor:pointer;font:inherit;transition:background .35s ease,color .35s ease,border-color .35s ease}
+.tocon svg{transition:transform .3s,width .45s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+.cv.open .tocon svg{animation:none;transform:rotate(180deg)}
+.cvmore{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.cvmore>div{overflow:hidden}
+.cv.open .cvmore{grid-template-rows:1fr}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.cvsum{padding-right:40px;margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--ink)}
 .cvxp{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
 .cvxp li{display:flex;flex-direction:column;padding-left:12px;border-left:2px solid var(--acc)}
 .cvxp b{font-size:14px;font-weight:600}
@@ -97,14 +113,23 @@ h1{font-family:Montserrat,Inter,Arial,sans-serif;font-size:28px;font-weight:700;
 .cvbtn svg{width:18px;height:18px}
 .cvbtn:hover,.cvbtn:focus-visible{background:var(--acc);color:var(--card)}
 .cvbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
-.btn{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.btn svg{flex:none;width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:44px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
 .btn.pri{background:var(--acc);color:var(--card);box-shadow:0 6px 18px light-dark(rgba(36,81,183,.3),rgba(127,162,255,.2))}
 .btn.sec2{color:var(--ink);border:1px solid var(--line)}
 .btn:hover,.btn:focus-visible{transform:translateY(-2px)}
 .btn.sec2:hover,.btn.sec2:focus-visible{border-color:var(--acc);background:var(--tint)}
 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 footer{text-align:center;color:var(--soft);font-size:13px;margin-top:20px}
+@keyframes rise{from{opacity:0;translate:0 22px}}
+.card{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .4s ease;will-change:transform}
+.card.tilt{box-shadow:0 1px 2px light-dark(rgba(15,23,42,.06),rgba(0,0,0,.3)),0 26px 60px light-dark(rgba(15,23,42,.18),rgba(0,0,0,.55))}
+.head>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.head>.halo{animation-delay:.15s}.head>h1{animation-delay:.22s}.head>.role{animation-delay:.28s}.head>.meta{animation-delay:.34s}.head>.cv{animation-delay:.4s}.head>.cta{animation-delay:.46s}
+.links li{opacity:0;translate:0 14px;transition:opacity .5s ease,translate .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.links li.in{opacity:1;translate:none}
+footer{animation:rise .6s .5s ease both}
 </style>
 <div class="bg" aria-hidden="true"><svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <g transform="translate(170 220)"><circle r="110"/><circle r="125" stroke-width="24" stroke-dasharray="24.5 24.6" stroke-linecap="butt"/><circle r="30"/><path d="M0-110V-30M0 30V110M-110 0H-30M30 0H110"/></g>
@@ -125,14 +150,15 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:20px}
 <p class="role">Mechatronics Engineer · Benha Faculty of Engineering</p>
 <div class="meta"><span class="badge">External Relations · IEEE BUB</span><span class="status"><i></i>Open to partnerships</span></div>
 <div class="cv">
+<button type="button" class="tocon" aria-expanded="false" aria-controls="cvmore" aria-label="Show more of my CV" title="See more"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg><span class="lbl">See more</span></button>
 <p class="cvsum">Mechatronics &amp; Robotics engineering student at Benha University, hands-on with industrial automation, PLCs, control systems and motor drives.</p>
-<ul class="cvxp"><li><b>Sanam E.I.</b><span>Mechanical Engineering · 2024–2025</span></li><li><b>AGDAD E.I.</b><span>Design &amp; Project Engineering · 2022–2024</span></li></ul>
-<ul class="chips"><li>PLC</li><li>VFDs</li><li>Control Systems</li><li>SolidWorks</li><li>AutoCAD</li><li>Python</li><li>Arduino</li></ul>
+<div class="cvmore" id="cvmore"><div><ul class="cvxp"><li><b>Sanam E.I.</b><span>Mechanical Engineering · 2024–2025</span></li><li><b>AGDAD E.I.</b><span>Design &amp; Project Engineering · 2022–2024</span></li></ul>
+<ul class="chips"><li>PLC</li><li>VFDs</li><li>Control Systems</li><li>SolidWorks</li><li>AutoCAD</li><li>Python</li><li>Arduino</li></ul></div></div>
 <a class="cvbtn" href="Mostafa-Barhoma-CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5 M9 13h6 M9 17h6"/></svg>View my full CV</a>
 </div>
-<div class="cta"><a class="btn pri" href="mailto:mostafabarhoma2004@gmail.com?subject=Partnership%20with%20IEEE%20BUB">Propose a partnership</a><a class="btn sec2" href="https://wa.me/201282708010" target="_blank" rel="noopener">Message on WhatsApp</a></div>
+<div class="cta"><a class="btn pri" href="mailto:mostafabarhoma2004@gmail.com?subject=Partnership%20with%20IEEE%20BUB" aria-label="Propose a partnership by email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>Partnership</a><a class="btn sec2" href="https://wa.me/201282708010" target="_blank" rel="noopener" aria-label="Message me on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5L6 18A8.5 8.5 0 1 1 8.6 19.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 7.8c-.5 0-1.2.5-1.2 1.5 0 2.3 3.3 6.3 6.5 6.6 1 .1 1.5-.5 1.6-1l.1-.8-2.1-1-.9.9c-1.1-.5-2.3-1.7-2.8-2.8l.9-.9-.9-2.2z" fill="currentColor"/></svg>WhatsApp</a></div>
 </div>
-<section class="sec" aria-labelledby="h-work"><h2 id="h-work">Professional</h2><ul class="links" id="links"></ul></section>
+<section class="sec" id="contacts" aria-labelledby="h-work"><h2 id="h-work">Professional</h2><ul class="links" id="links"></ul></section>
 <section class="sec" aria-labelledby="h-social"><h2 id="h-social">Social</h2><ul class="links" id="social"></ul></section>
 </div>
 <footer>Tap any channel to reach me directly.<br>© 2026 Mostafa Barhoma</footer>
@@ -160,9 +186,15 @@ const L=[
 ];
 const esc=v=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" ${s}/></svg>`;
-const R=a=>a.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${I[x.i]}</svg></span><span class="t"><b>${esc(x.n)}</b><small>${esc(x.h)}</small></span><span class="go">${arrow}</span></a></li>`).join('');
+const R=a=>a.map((x,k)=>`<li style="--i:${k}"><a href="${esc(x.u)}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${I[x.i]}</svg></span><span class="t"><b>${esc(x.n)}</b><small>${esc(x.h)}</small></span><span class="go">${arrow}</span></a></li>`).join('');
 document.getElementById('links').innerHTML=R(L.slice(0,3));
 document.getElementById('social').innerHTML=R(L.slice(3));
+const tb=document.querySelector('.tocon');
+const rows=document.querySelectorAll('.links li');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});rows.forEach(r=>io.observe(r));}else rows.forEach(r=>r.classList.add('in'));
+const card=document.querySelector('.card');
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){card.addEventListener('pointermove',e=>{const b=card.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;card.style.setProperty('--ry',(x*5).toFixed(2)+'deg');card.style.setProperty('--rx',(-y*4).toFixed(2)+'deg');card.classList.add('tilt');});card.addEventListener('pointerleave',()=>{card.style.setProperty('--ry','0deg');card.style.setProperty('--rx','0deg');card.classList.remove('tilt');});}
+tb.addEventListener('click',()=>{const o=tb.closest('.cv').classList.toggle('open');tb.setAttribute('aria-expanded',o);tb.setAttribute('aria-label',o?'Show less of my CV':'Show more of my CV');tb.title=o?'See less':'See more';tb.querySelector('.lbl').textContent=o?'See less':'See more';});
 }
 </script>
 </body>
